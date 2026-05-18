@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ElectroShop
+  datasource:
+    url: jdbc:mysql://localhost:3306/electroshop?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 123456789
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ZWxlY3Ryb3Nob3Atand0LXNlY3JldC1jaGFuZ2UtaW4tcHJvZHVjdGlvbi0yMDI2LWtleS0xMjM0NTY=
+    expiration-ms: 86400000
+  upload-dir: uploads
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
